@@ -18,9 +18,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "lever-torch-justfatlard";
+	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static final Identifier LEVER_TORCH_ID = Identifier.fromNamespaceAndPath(MOD_ID, "lever_torch");
 
@@ -74,6 +77,6 @@ public class Main implements ModInitializer {
 			.build();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, leverTorchGroup);
 
-		System.out.println("[" + MOD_ID + "] Loaded (server-side with Pandorical)");
+		LOGGER.info("Loaded (server-side with Pandorical)");
 	}
 }
