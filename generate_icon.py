@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Generate Lever Torch's mod menu icon: one torch, both of its positions.
+"""Generate Lever Torch's mod menu icon: two redstone lamps at night, each
+with a lever torch on top. On the left the torch stands upright and its lamp
+is dark; on the right it has been pulled, swung over at the 45 degrees the
+mod's model throws it, and its lamp is lit.
 
-Upright is the whole of what a passer-by sees; leaning is what a pull does to
-it. Showing them side by side is the mod in one look. Source pixels are read
-straight out of the vanilla Minecraft jar and scaled nearest neighbour, never
-smoothed.
+The torch is the vanilla torch and burns the same in both states, so what
+says "lever" is the pair: the swing, and the lamp the pull powers. A dark
+night ground lets the flames read, each with a two-step glow round it, and
+the lamps fill the bottom of the frame. Every texel is four icon pixels.
 
-Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the
-same script generated art approach as the rest of the suite. Deterministic:
-re-running produces identical bytes.
+Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow,
+the same script generated art approach as the rest of the suite.
+Deterministic: re-running produces identical bytes. Source pixels are read
+straight out of the vanilla Minecraft jar; the leaning torch is sampled
+backwards out of the rotation so every pixel takes exactly one texel.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
+
 
 import glob
 import math
@@ -24,12 +30,11 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "src/main/resources/assets/lever-torch-justfatlard/icon.png")
 
-CLEAR = (0, 0, 0, 0)
 _JAR = None
 
 
 def minecraft_version():
-    """The version this mod targets, so the sprite is cut from the same jar the
+    """The version this mod targets, so the icon is cut from the same jar the
     mod is built against rather than whatever happens to be cached."""
     path = os.path.join(HERE, "gradle.properties")
     if not os.path.exists(path):
@@ -193,58 +198,67 @@ def write_png(path, pixels):
     print("wrote %s (%dx%d)" % (path, width, height))
 
 
+N = 32                                  # the icon in texels
+K = 4                                   # icon pixels to a texel
+NIGHT = (0x1B, 0x1E, 0x33, 0xFF)
+GLOW = ((2.6, (0x5A, 0x4A, 0x3A, 0xFF)), (4.2, (0x34, 0x30, 0x3A, 0xFF)))
+LAMP_TOP = 18                           # the row the lamps' tops sit on
+ANGLE = math.radians(-45)               # the pulled torch, leaning left
 
-def scale(pixels, n):
-    """Nearest neighbour only: these are pixel textures, never smooth them."""
-    return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
-
-
-def shade(px, factor):
-    return (min(255, int(px[0] * factor)), min(255, int(px[1] * factor)),
-            min(255, int(px[2] * factor)), px[3])
-
-
-# Where the torch lives inside block/torch.png, and the point it pivots around:
-# the middle of its cut end, which is what rests against whatever holds it.
+# Where the torch lives inside block/torch.png, and the point it pivots
+# around: the middle of its cut end, which rests on the lamp.
 TORCH_LEFT, TORCH_RIGHT = 7, 9
 TORCH_TOP, TORCH_BOTTOM = 6, 16
 PIVOT_U, PIVOT_V = 8.0, 16.0
-
-ANGLE = math.radians(45)
-
-
-def stamp_upright(icon, torch, left, top):
-    for r in range(TORCH_BOTTOM - TORCH_TOP):
-        for c in range(TORCH_RIGHT - TORCH_LEFT):
-            px = torch[TORCH_TOP + r][TORCH_LEFT + c]
-            if px[3]:
-                icon[top + r][left + c] = px
-
-
-def stamp_leaning(icon, torch, pivot_x, pivot_y):
-    """Sampled backwards out of the rotation so every destination pixel takes
-    exactly one source pixel and nothing blurs."""
-    cos, sin = math.cos(ANGLE), math.sin(ANGLE)
-    for y in range(len(icon)):
-        for x in range(len(icon[0])):
-            ox, oy = x + 0.5 - pivot_x, y + 0.5 - pivot_y
-            u = int(PIVOT_U + ox * cos + oy * sin)
-            v = int(PIVOT_V - ox * sin + oy * cos)
-            if not (TORCH_LEFT <= u < TORCH_RIGHT and TORCH_TOP <= v < TORCH_BOTTOM):
-                continue
-            px = torch[v][u]
-            if px[3]:
-                icon[y][x] = px
+FLAME = 9.0                             # pivot to the flame's middle, in texels
 
 
 def build_icon():
-    """Cobblestone because that is what a lever is bolted to, dark enough that
-    two small torches read against it."""
     torch = vanilla("block/torch.png")
-    icon = [[shade(px, 0.5) for px in row] for row in vanilla("block/cobblestone.png")]
-    stamp_upright(icon, torch, 2, 4)
-    stamp_leaning(icon, torch, 7.5, 13.0)
-    return scale(icon, 8)
+    icon = [[NIGHT] * N for _ in range(N)]
+    solid = [[False] * N for _ in range(N)]
+
+    def put(x, y, px):
+        if 0 <= x < N and 0 <= y < N and px[3]:
+            icon[y][x] = px
+            solid[y][x] = True
+
+    def glow(cx, cy):
+        for y in range(N):
+            for x in range(N):
+                d = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+                for radius, colour in GLOW:
+                    if d < radius:
+                        icon[y][x] = colour
+                        break
+
+    def upright(left, top):
+        for r in range(TORCH_BOTTOM - TORCH_TOP):
+            for c in range(TORCH_RIGHT - TORCH_LEFT):
+                put(left + c, top + r, torch[TORCH_TOP + r][TORCH_LEFT + c])
+
+    def leaning(pivot_x, pivot_y):
+        cos, sin = math.cos(ANGLE), math.sin(ANGLE)
+        for y in range(N):
+            for x in range(N):
+                ox, oy = x + 0.5 - pivot_x, y + 0.5 - pivot_y
+                u = int(PIVOT_U + ox * cos + oy * sin)
+                v = int(PIVOT_V - ox * sin + oy * cos)
+                if TORCH_LEFT <= u < TORCH_RIGHT and TORCH_TOP <= v < TORCH_BOTTOM:
+                    put(x, y, torch[v][u])
+
+    def block(tex, x0, y0):
+        for y in range(16):
+            for x in range(16):
+                put(x0 + x, y0 + y, tex[y][x])
+
+    glow(8.0, LAMP_TOP - FLAME)
+    glow(24.0 + math.sin(ANGLE) * FLAME, LAMP_TOP - math.cos(ANGLE) * FLAME)
+    block(vanilla("block/redstone_lamp.png"), 0, LAMP_TOP)
+    block(vanilla("block/redstone_lamp_on.png"), 16, LAMP_TOP)
+    upright(7, LAMP_TOP - (TORCH_BOTTOM - TORCH_TOP))
+    leaning(24.0, float(LAMP_TOP))
+    return [[px for px in row for _ in range(K)] for row in icon for _ in range(K)]
 
 
 if __name__ == "__main__":
