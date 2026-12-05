@@ -8,4 +8,4 @@ Install server-side alongside its declared dependencies (see `fabric.mod.json`);
 
 ## Art
 
-`generate_icon.py` and `generate_textures.py` cut the mod's icon and item sprite out of the vanilla jar. Both are deterministic; re-run either after a Minecraft version bump.
+`generate_icon.py` and `generate_textures.py` cut the mod's icon and item sprite out of the vanilla jar. `generate_hung_models.py` writes the models for a lever hung from a top slab: the ceiling models lifted eight pixels, one per facing and state, for the lever torch and for vanilla's lever (read from the jar, written into the `minecraft` namespace). All three are deterministic; re-run them after a Minecraft version bump.
