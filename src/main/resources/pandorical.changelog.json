@@ -4,6 +4,9 @@
     "It burns at a torch's light in both states, so the light never gives the state away."
   ],
   "versions": {
+    "1.0.9": [
+      "The demo's guide is Lamplighter as a villager, where npcd is installed."
+    ],
     "1.0.8": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
