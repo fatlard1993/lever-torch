@@ -3,7 +3,7 @@
   "id": "lever-torch-justfatlard",
   "version": "${version}",
   "name": "Lever Torch",
-  "description": "A lever that wears a torch: standard torch placement while off, swung over while on",
+  "description": "A lever that wears a torch: a plain torch while off, thrown over like a lever's handle while on",
   "authors": [
     "justfatlard"
   ],
