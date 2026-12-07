@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Lamplighter", "disguise": "minecraft:villager" },
     "name": "Lever Torch",
     "icon": "lever-torch-justfatlard:lever_torch",
     "about": [
