@@ -8,7 +8,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"justfatlard.lever_torch.gametest.SmokeTest"
+			"justfatlard.lever_torch.gametest.SmokeTest",
+			"justfatlard.lever_torch.gametest.CreativeTabPlacing"
 		]
 	},
 	"depends": {

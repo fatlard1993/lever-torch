@@ -4,16 +4,15 @@ import justfatlard.pandorical.api.BlockRegistration;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -66,16 +65,11 @@ public class Main implements ModInitializer {
 		Registry.register(BuiltInRegistries.BLOCK, LEVER_TORCH_ID, LEVER_TORCH_BLOCK);
 		Registry.register(BuiltInRegistries.ITEM, LEVER_TORCH_ID, LEVER_TORCH_ITEM);
 
-		ResourceKey<CreativeModeTab> tabKey = ResourceKey.create(
-			Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "lever_torch"));
-		CreativeModeTab leverTorchGroup = FabricCreativeModeTab.builder()
-			.title(Component.literal("Lever Torch"))
-			.icon(() -> new ItemStack(LEVER_TORCH_ITEM))
-			.displayItems((context, entries) -> {
-				entries.accept(new ItemStack(LEVER_TORCH_ITEM));
-			})
-			.build();
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabKey, leverTorchGroup);
+		// A lever to redstone and a torch to everyone else: beside the lever, and after the last torch
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS)
+			.register(output -> output.insertAfter(Items.LEVER, LEVER_TORCH_ITEM));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+			.register(output -> output.insertAfter(Items.REDSTONE_TORCH, LEVER_TORCH_ITEM));
 
 		LOGGER.info("Loaded (server-side with Pandorical)");
 	}
