@@ -4,6 +4,10 @@
     "It burns at a torch's light in both states, so the light never gives the state away."
   ],
   "versions": {
+    "1.0.10": [
+      "The short description says what the lever looks like off and on, in plain words.",
+      "The lever torch is in the Redstone Blocks tab after the lever and in the Functional Blocks tab after the redstone torch, in place of a tab of its own."
+    ],
     "1.0.9": [
       "The demo's guide is Lamplighter as a villager, where npcd is installed."
     ],
