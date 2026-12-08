@@ -14,12 +14,12 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "lever-torch-justfatlard";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -35,7 +35,7 @@ public class Main implements ModInitializer {
 		BlockBehaviour.Properties.of()
 			.noCollision()
 			.instabreak()
-			.sound(SoundType.WOOD)
+			.sound(BlockSoundSets.WOOD)
 			.lightLevel(state -> 14)
 			.pushReaction(PushReaction.POPPED)
 			.setId(LEVER_TORCH_BLOCK_KEY)
