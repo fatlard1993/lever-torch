@@ -4,6 +4,9 @@
     "It burns at a torch's light in both states, so the light never gives the state away."
   ],
   "versions": {
+    "1.0.11": [
+      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+    ],
     "1.0.10": [
       "The short description says what the lever looks like off and on, in plain words.",
       "The lever torch is in the Redstone Blocks tab after the lever and in the Functional Blocks tab after the redstone torch, in place of a tab of its own."
