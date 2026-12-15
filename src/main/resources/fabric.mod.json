@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/lever-torch"
+    "sources": "https://github.com/fatlard1993/lever-torch",
+    "issues": "https://github.com/fatlard1993/lever-torch/issues"
   },
   "license": "MIT",
   "icon": "assets/lever-torch-justfatlard/icon.png",
