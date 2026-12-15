@@ -1,8 +1,9 @@
 {
   "overview": [
-    "One block: a lever wearing a torch. While off it is the vanilla torch, pixel for pixel, and pulling it swings the torch over the way a lever's handle throws.",
-    "It burns at a torch's light in both states, so the light never gives the state away."
+    "A torch that is secretly a lever: it looks like any torch, and pulling it swings it over.",
+    "It burns the same either way, so the light never gives the switch away."
   ],
+  "group": "Building",
   "versions": {
     "1.0.11": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
