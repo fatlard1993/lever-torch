@@ -6,7 +6,7 @@
   "group": "Building",
   "versions": {
     "1.0.11": [
-      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+      "Runs on Minecraft 26.4."
     ],
     "1.0.10": [
       "The short description says what the lever looks like off and on, in plain words.",
@@ -15,11 +15,7 @@
     "1.0.9": [
       "The demo's guide is Lamplighter as a villager, where npcd is installed."
     ],
-    "1.0.8": [
-      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
-    ],
     "1.0.7": [
-      "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout.",
       "A mod menu icon: two redstone lamps at night, the torch upright on the dark one and pulled over on the lit one."
     ],
     "1.0.6": [
@@ -27,9 +23,6 @@
     ],
     "1.0.5": [
       "A demo to play in PvP Dimensions' onboarding."
-    ],
-    "1.0.4": [
-      "Drop changelog notes for changes nothing in the game shows."
     ],
     "1.0.0": [
       "The lever torch, shapeless from a lever and a torch, placed anywhere a torch goes.",
