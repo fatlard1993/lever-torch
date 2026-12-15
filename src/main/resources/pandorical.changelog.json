@@ -12,13 +12,13 @@
       "The lever torch is in the Redstone Blocks tab after the lever and in the Functional Blocks tab after the redstone torch, in place of a tab of its own."
     ],
     "1.0.9": [
-      "The demo's guide is Lamplighter as a villager, where npcd is installed."
+      "Lamplighter, a villager, meets you in its demo."
     ],
     "1.0.6": [
       "A lever hung from a top slab lifts its outline once per shape, not every time the game asks for it."
     ],
     "1.0.5": [
-      "A demo to play in PvP Dimensions' onboarding."
+      "A short demo to play, from Play demo on its page in the mod menu."
     ],
     "1.0.0": [
       "The lever torch, shapeless from a lever and a torch, placed anywhere a torch goes.",
