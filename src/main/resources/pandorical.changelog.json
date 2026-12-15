@@ -9,14 +9,10 @@
       "Runs on Minecraft 26.4."
     ],
     "1.0.10": [
-      "The short description says what the lever looks like off and on, in plain words.",
       "The lever torch is in the Redstone Blocks tab after the lever and in the Functional Blocks tab after the redstone torch, in place of a tab of its own."
     ],
     "1.0.9": [
       "The demo's guide is Lamplighter as a villager, where npcd is installed."
-    ],
-    "1.0.7": [
-      "A mod menu icon: two redstone lamps at night, the torch upright on the dark one and pulled over on the lit one."
     ],
     "1.0.6": [
       "A lever hung from a top slab lifts its outline once per shape, not every time the game asks for it."
