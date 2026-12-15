@@ -11,7 +11,7 @@ A torch that is secretly a lever.
 
 ## Hangs From A Slab
 
-Vanilla will not hang a lever from the underside of a top slab, because that face is not at the block's edge. It is a flat face all the same, so here a lever hangs from it - the lever torch and vanilla's own lever alike - and on a Pandorical client the model lifts half a block to meet the slab rather than floating under it.
+Vanilla will not hang a lever from the underside of a top slab, because that face is not at the block's edge. It is a flat face all the same, so here a lever hangs from it (the lever torch and vanilla's own lever alike), and on a Pandorical client the model lifts half a block to meet the slab rather than floating under it.
 
 ## Crafting
 
