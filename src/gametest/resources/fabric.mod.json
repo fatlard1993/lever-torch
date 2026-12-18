@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.lever_torch.gametest.SmokeTest",
-			"justfatlard.lever_torch.gametest.CreativeTabPlacing"
+			"justfatlard.lever_torch.gametest.CreativeTabPlacing",
+			"justfatlard.lever_torch.gametest.Showcase"
 		]
 	},
 	"depends": {

@@ -4,6 +4,8 @@
 
 A torch that is secretly a lever.
 
+![Torches on a brick wall around an open iron door. The two beside the door are lever torches: the left one, at rest, looks like any wall torch; the right one is pulled, swung upright, and holds the door open](screenshots/lever-torch-door.jpg)
+
 ## What it does
 
 - **A lever, exactly**: placement, attachment, the click, the signal and the pull are vanilla's, inherited whole from the lever block. Anything a lever does, this does.
