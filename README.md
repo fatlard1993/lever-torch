@@ -1,5 +1,7 @@
 # Lever Torch
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/lever-torch"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 A torch that is secretly a lever.
 
 ## What It Does
