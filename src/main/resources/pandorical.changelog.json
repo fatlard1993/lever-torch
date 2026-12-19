@@ -5,6 +5,9 @@
   ],
   "group": "Building",
   "versions": {
+    "1.0.14": [
+      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+    ],
     "1.0.10": [
       "The lever torch is in the Redstone Blocks tab after the lever and in the Functional Blocks tab after the redstone torch, in place of a tab of its own."
     ],
